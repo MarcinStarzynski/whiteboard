@@ -2,11 +2,12 @@
   background-color: white;
   cursor: crosshair;
   display: block;
-  max-width: 100%;
-  height: auto;
+  width: 800px;
+  height: 600px;
   @media (max-width: 768px) {
-    width: 100vw;
-    height: calc(100vh - 150px);
+    width: 100%;
+    max-width: 100%;
+    aspect-ratio: 800 / 600;
   } 
 }
 
@@ -17,7 +18,11 @@
 
 .wrapper {
   position: relative;
-  width: 100%;
-  max-width: 100%;
-  overflow: auto;
+  width: fit-content;
+  margin: 0 auto;
+  @media (max-width: 768px) {
+    width: 100%;
+    padding: 0 8px;
+    box-sizing: border-box;
+  }
 }
