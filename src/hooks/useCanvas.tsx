@@ -4,6 +4,7 @@ import type { Point, Stroke, Tool } from "../types/Stroke";
 import { isNearStroke } from "../utils/geometry";
 import useShortcuts from "./useShortcuts";
 import { exportCanvasAsJpg } from "../utils/exportJpg";
+import { useBoardPersistence } from "./useBoardPersistence";
 
 type DrawFn = (ctx: CanvasRenderingContext2D, strokes: Stroke[]) => void;
 
@@ -138,6 +139,8 @@ export const useCanvas = (draw: DrawFn) => {
     };
   }, [undo, redo, shortcuts]);
 
+  const status = useBoardPersistence(strokes, setStrokes, historyRef, historyIndex)
+
   return {
     canvasRef,
     handlers: {
@@ -155,6 +158,7 @@ export const useCanvas = (draw: DrawFn) => {
     tool,
     setTool,
     cursor,
-    exportJpg
+    exportJpg,
+    status
   };
 };

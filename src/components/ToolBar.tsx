@@ -11,6 +11,7 @@ interface ToolBarProps {
   tool: Tool;
   setTool: (t: Tool) => void;
   exportJpg: () => void;
+  status: string
 }
 
 export const ToolBar = ({
@@ -22,7 +23,8 @@ export const ToolBar = ({
   setEraserWidth,
   tool,
   setTool,
-  exportJpg
+  exportJpg,
+  status
 }: ToolBarProps) => {
   const isEraser = tool === "eraser" || tool === "line_eraser";
   const currentWidth = isEraser ? eraserWidth : width;
@@ -56,6 +58,7 @@ export const ToolBar = ({
       />
       <span>{currentWidth}px</span>
       <button onClick={() => exportJpg()}>Save image</button>
+      <span className={style.status}>{status}</span>
     </div>
   );
 };
