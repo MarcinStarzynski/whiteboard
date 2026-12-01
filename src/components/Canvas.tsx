@@ -23,7 +23,8 @@ export const Canvas = (props: CanvasProps) => {
     cursor,
     eraserWidth,
     setEraserWidth,
-    exportJpg
+    exportJpg,
+    status
   } = useCanvas(draw ?? noopDraw);
   const isEraser = tool === "eraser" || tool === "line_eraser";
 
@@ -39,6 +40,7 @@ export const Canvas = (props: CanvasProps) => {
         tool={tool}
         setTool={setTool}
         exportJpg={exportJpg}
+        status={status}
       />
       <div className={style.wrapper}>
         <canvas
