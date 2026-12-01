@@ -32,6 +32,14 @@ jobs:
       - name: Install dependencies
         run: npm ci
 
+      - name: Check env
+        run: |
+          [ -n "$VITE_SUPABASE_URL" ] && echo "URL: ustawiony" || echo "URL: PUSTY"
+          [ -n "$VITE_SUPABASE_PUBLISHABLE_KEY" ] && echo "KEY: ustawiony" || echo "KEY: PUSTY"
+        env:
+          VITE_SUPABASE_URL: ${{ secrets.VITE_SUPABASE_URL }}
+          VITE_SUPABASE_PUBLISHABLE_KEY: ${{ secrets.VITE_SUPABASE_PUBLISHABLE_KEY }}
+
       - name: Build project
         run: npm run build
         env: 
