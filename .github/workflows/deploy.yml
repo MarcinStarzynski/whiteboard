@@ -37,14 +37,14 @@ jobs:
           [ -n "$VITE_SUPABASE_URL" ] && echo "URL: ustawiony" || echo "URL: PUSTY"
           [ -n "$VITE_SUPABASE_PUBLISHABLE_KEY" ] && echo "KEY: ustawiony" || echo "KEY: PUSTY"
         env:
-          VITE_SUPABASE_URL: ${{ secrets.VITE_SUPABASE_URL }}
-          VITE_SUPABASE_PUBLISHABLE_KEY: ${{ secrets.VITE_SUPABASE_PUBLISHABLE_KEY }}
+          VITE_SUPBASE_URL: ${{ secrets.VITE_SUPABASE_URL }}
+          VITE_SUPBASE_PUBLISHABLE_KEY: ${{ secrets.VITE_SUPABASE_PUBLISHABLE_KEY }}
 
       - name: Build project
         run: npm run build
         env: 
-          VITE_SUPABASE_URL: ${{ secrets.VITE_SUPABASE_URL }}
-          VITE_SUPABASE_PUBLISHABLE_KEY: ${{ secrets.VITE_SUPABASE_PUBLISHABLE_KEY }}
+          VITE_SUPBASE_URL: ${{ secrets.VITE_SUPBASE_URL }}
+          VITE_SUPBASE_PUBLISHABLE_KEY: ${{ secrets.VITE_SUPBASE_PUBLISHABLE_KEY }}
 
       - name: Upload artifact
         uses: actions/upload-pages-artifact@v3
